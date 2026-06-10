@@ -1,5 +1,5 @@
 import menus from '../data/menus';
-import { Category, Situation, Spiciness, Mood, Recommendation, Selections } from '../types';
+import { Situation, Spiciness, Mood, Recommendation, Selections } from '../types';
 
 const reasonsByMood: Record<Mood, string> = {
   '피곤함': '피로를 풀어줄 부드럽고 따뜻한 음식을 추천했습니다',
@@ -132,13 +132,15 @@ export function getRecommendation(selections: Selections, excludeMenus: string[]
   const selectedMenu = selectedMenuData.menu;
   const satisfactionScore = Math.round(selectedMenuData.score);
 
+  const mood = selections.mood || '배고픔';
+
   return {
     menu: selectedMenu.name,
     category: selectedMenu.category,
-    reason: reasonsByMood[selections.mood] || '당신의 입맛에 맞는 맛있는 음식을 추천했습니다',
+    reason: reasonsByMood[mood as Mood] || '당신의 입맛에 맞는 맛있는 음식을 추천했습니다',
     satisfaction: satisfactionScore,
     side: selectedMenu.side,
-    comment: commentsByMood[selections.mood] || '맛있게 즐겨보세요!',
+    comment: commentsByMood[mood as Mood] || '맛있게 즐겨보세요!',
   };
 }
 
